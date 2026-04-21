@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSR India - Professional Industrial Solutions</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES (YELLOW & WHITE) --- */
+        :root {
+            --primary-yellow: #FFD700; /* Gold */
+            --secondary-yellow: #FFFACD; /* Cream */
+            --primary-dark: #1a1a1a;   /* Deep Black/Grey */
+            --text-grey: #555;
+            --text-white: #ffffff;
+            --whatsapp-green: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body { line-height: 1.6; color: var(--primary-dark); background-color: #f9f9f9; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- UTILITIES --- */
+        .container { padding: 60px 5%; max-width: 1400px; margin: 0 auto; }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+            font-weight: 800;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-yellow);
+            color: var(--primary-dark);
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .btn:hover { background-color: #e6c200; transform: translateY(-2px); }
+
+        /* --- TOP BAR --- */
+        .top-bar { background: var(--primary-dark); color: #fff; padding: 10px 5%; display: flex; justify-content: space-between; font-size: 0.85rem; }
+        .top-bar i { color: var(--primary-yellow); margin-right: 5px; }
+
+        /* --- NAVIGATION --- */
+        header { background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; border-bottom: 3px solid var(--primary-yellow); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; }
+        .logo { font-size: 28px; font-weight: 900; text-transform: uppercase; color: var(--primary-dark); }
+        .logo span { color: #d4af37; }
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: #d4af37; }
+
+        /* --- HERO --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+        .hero h1 { font-size: 3.5rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; }
+
+        /* --- 1. SERVICES (NEW) --- */
+        .services { background: #fff; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+        .service-card:hover { transform: translateY(-10px); border-bottom-color: var(--primary-yellow); }
+        .service-icon { font-size: 3.5rem; color: var(--primary-yellow); margin-bottom: 25px; }
+        .service-card h3 { margin-bottom: 15px; font-size: 1.4rem; }
+
+        /* --- STATS --- */
+        .stats { background: var(--primary-dark); color: #fff; display: flex; justify-content: space-around; padding: 50px 5%; flex-wrap: wrap; text-align: center; }
+        .stat-box { flex: 1; min-width: 200px; margin: 10px; }
+        .stat-number { font-size: 3rem; font-weight: 800; color: var(--primary-yellow); display: block; }
+
+        /* --- LEADERSHIP --- */
+        .leadership { background: var(--secondary-yellow); }
+        .leader-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; max-width: 1000px; margin: 0 auto; }
+        .leader-card {
+            background: #fff; padding: 40px; border-radius: 15px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: 0.3s;
+        }
+        .leader-card.main { border: 3px solid var(--primary-yellow); transform: scale(1.05); }
+        .leader-img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-yellow); margin-bottom: 20px; }
+
+        /* --- 2. GALLERY (NEW) --- */
+        .gallery { background: #fff; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .gallery-item { position: relative; overflow: hidden; border-radius: 8px; height: 250px; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: rgba(0,0,0,0.7); color: #fff;
+            padding: 10px; transform: translateY(100%); transition: 0.3s;
+        }
+        .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+
+        /* --- PRODUCTS --- */
+        .products { background: var(--secondary-yellow); }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .product-card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-img { width: 100%; height: 220px; object-fit: cover; }
+        .product-info { padding: 20px; }
+        .price { color: #d4af37; font-weight: bold; font-size: 1.2rem; display: block; margin: 10px 0; }
+
+        /* --- 3. FAQ (NEW) --- */
+        .faq { background: #fff; }
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { background: #f9f9f9; margin-bottom: 15px; border-radius: 8px; overflow: hidden; border: 1px solid #eee; }
+        .faq-question {
+            padding: 20px; cursor: pointer; font-weight: 600; display: flex; justify-content: space-between;
+            background: #fff; transition: 0.3s;
+        }
+        .faq-question:hover { color: #d4af37; }
+        .faq-answer { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: #fafafa; color: #555; }
+        .faq-item.active .faq-answer { padding: 20px; max-height: 200px; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials { background: var(--secondary-yellow); text-align: center; }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .testimonial-card { background: #fff; padding: 30px; border-radius: 10px; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .quote-icon { position: absolute; top: 20px; right: 20px; font-size: 2rem; color: #eee; }
+        
+        /* --- 4. NEWSLETTER (NEW) --- */
+        .newsletter { background: var(--primary-yellow); padding: 50px 5%; text-align: center; color: var(--primary-dark); }
+        .newsletter-form { max-width: 600px; margin: 20px auto 0; display: flex; gap: 10px; }
+        .newsletter-form input { flex: 1; padding: 15px; border: none; border-radius: 5px; }
+        .newsletter-form button { background: var(--primary-dark); color: #fff; }
+
+        /* --- MAP --- */
+        .map-section { padding: 0; }
+        .map-frame { width: 100%; height: 400px; border: 0; filter: grayscale(20%); }
+
+        /* --- FOOTER --- */
+        footer { background: var(--primary-dark); color: #ccc; padding: 60px 5% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--primary-yellow); margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a:hover { color: #fff; padding-left: 5px; transition: 0.3s; }
+        
+        /* 5. Legal Links (New) */
+        .legal-links { border-top: 1px solid #444; padding-top: 20px; text-align: center; display: flex; justify-content: center; gap: 20px; font-size: 0.9rem; }
+        .legal-links a:hover { color: var(--primary-yellow); }
+
+        /* --- FLOAT --- */
+        .whatsapp-float {
+            position: fixed; bottom: 20px; right: 20px;
+            background: var(--whatsapp-green); color: #fff;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000; transition: 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; }
+            .nav-links { flex-direction: column; width: 100%; text-align: center; margin-top: 20px; }
+            .hero h1 { font-size: 2rem; }
+            .leader-card.main { transform: scale(1); }
+            .newsletter-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <span><i class="fas fa-crown"></i> Anuj Sharma (Founder)</span>
+        <span><i class="fas fa-phone"></i> +91 8595125196</span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">PSR<span>-India</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div>
+            <h1>PSR India</h1>
+            <p>Pioneering Industrial Automation & Networking Solutions led by Anuj Sharma.</p>
+            <a href="#products" class="btn">Explore Products</a>
+        </div>
+    </section>
+
+    <!-- 1. Services Section (New) -->
+    <section id="services" class="container services">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Comprehensive solutions for modern industry needs.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-cogs service-icon"></i>
+                <h3>CNC Machining</h3>
+                <p>High-precision CNC VMC and HMC machine services for heavy industrial components.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-network-wired service-icon"></i>
+                <h3>Network Infrastructure</h3>
+                <p>Complete structured cabling and server setup for smart factories.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-tools service-icon"></i>
+                <h3>Maintenance & Repair</h3>
+                <p>24/7 technical support and rapid repair services for all machinery.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-drafting-compass service-icon"></i>
+                <h3>Consultation</h3>
+                <p>Expert advice on automation upgrades under the guidance of Aditya Sharma.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stat-box"><span class="stat-number">10+</span>Years Exp</div>
+        <div class="stat-box"><span class="stat-number">500+</span>Projects</div>
+        <div class="stat-box"><span class="stat-number">100%</span>Satisfaction</div>
+        <div class="stat-box"><span class="stat-number">24/7</span>Support</div>
+    </section>
+
+    <!-- Leadership -->
+    <section class="container leadership">
+        <h2 class="section-title">Leadership</h2>
+        <div class="leader-grid">
+            <div class="leader-card main">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Anuj Sharma" class="leader-img">
+                <h3>Anuj Sharma</h3>
+                <p style="color:#d4af37; font-weight:bold;">Founder & CEO</p>
+                <p>Leading PSR India with a vision for excellence and industrial growth.</p>
+            </div>
+            <div class="leader-card">
+                <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="Aditya Sharma" class="leader-img">
+                <h3>Aditya Sharma</h3>
+                <p style="color:#d4af37; font-weight:bold;">Managing Director</p>
+                <p>Ensuring operational efficiency and quality in every project.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Gallery Section (New) -->
+    <section id="gallery" class="container gallery">
+        <h2 class="section-title">Project Gallery</h2>
+        <p class="section-subtitle">A glimpse of our workshop and completed installations.</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Factory">
+                <div class="gallery-overlay"><h4>CNC Workshop</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Machine">
+                <div class="gallery-overlay"><h4>Precision Cutting</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Network">
+                <div class="gallery-overlay"><h4>Server Room</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1558494949-ef526b0042a0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Assembly">
+                <div class="gallery-overlay"><h4>Assembly Line</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="container products">
+        <h2 class="section-title">Our Products</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" class="product-img">
+                <div class="product-info">
+                    <h3>CNC VMC Machine</h3>
+                    <span class="price">Call for Price</span>
+                    <a href="https://wa.me/918595125196" class="btn" style="width:100%; display:block; text-align:center;">Inquire Now</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" class="product-img">
+                <div class="product-info">
+                    <h3>Industrial Router</h3>
+                    <span class="price">₹4,500</span>
+                    <a href="https://wa.me/918595125196" class="btn" style="width:100%; display:block; text-align:center;">Inquire Now</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" class="product-img">
+                <div class="product-info">
+                    <h3>Gigabit Switch</h3>
+                    <span class="price">₹2,800</span>
+                    <a href="https://wa.me/918595125196" class="btn" style="width:100%; display:block; text-align:center;">Inquire Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FAQ Section (New) -->
+    <section class="container faq">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">Do you provide installation support? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Yes, our team led by Aditya Sharma provides complete on-site installation and setup support.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What areas do you serve? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">We are based in Mohan Nagar, Ghaziabad but serve clients all over Delhi NCR and India.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Do you sell refurbished machines? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">We primarily deal in brand new CNC machines and networking equipment, though some refurbished options are available.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="container testimonials">
+        <h2 class="section-title">Client Reviews</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p>"Excellent CNC machines provided by Anuj Sharma's team. The precision is unmatched."</p>
+                <br><strong>- Rajesh K.</strong>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p>"Great networking solutions for our factory. Very professional service."</p>
+                <br><strong>- Priya S.</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Newsletter (New) -->
+    <section class="newsletter">
+        <h2>Subscribe for Updates</h2>
+        <p>Get the latest news on products and industrial trends.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed Successfully!');">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit" class="btn">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- Map -->
+    <section class="map-section">
+        <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.123456789!2d77.3176!3d28.6708!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cefd8b1346a39%3A0x3a7e8e6f6e6e6e6e!2sMohan%20Nagar%2C%20Ghaziabad%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo">PSR<span>-India</span></div>
+                <p style="margin-top:15px;">Your trusted partner for CNC Machinery and Networking Solutions.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#products">Products</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Mohan Nagar, Ghaziabad</li>
+                    <li><i class="fas fa-phone"></i> +91 8595125196</li>
+                    <li><i class="fas fa-envelope"></i> contact@psrindia.com</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 5. Legal Links (New) -->
+        <div class="legal-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Refund Policy</a>
+        </div>
+
+        <div style="text-align:center; margin-top:20px; font-size:0.8rem; opacity:0.7;">
+            &copy; 2023 PSR India. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/918595125196" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- Script for FAQ Toggle -->
+    <script>
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            item.querySelector('.faq-question').addEventListener('click', () => {
+                // Close others
+                faqItems.forEach(i => {
+                    if(i !== item) i.classList.remove('active');
+                });
+                // Toggle current
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
